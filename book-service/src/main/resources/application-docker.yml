@@ -1,0 +1,20 @@
+# Configuration Docker - TP27 Zineb
+# Profil active automatiquement dans docker-compose
+
+spring:
+  datasource:
+    # Service MySQL dans docker-compose
+    url: jdbc:mysql://mysql:3306/bibliotheque_zineb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: zineb_user
+    password: zineb_mdp_2024
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+tarification:
+  url-base: http://pricing-service:8082
+
+logging:
+  level:
+    com.example.bookservice: DEBUG

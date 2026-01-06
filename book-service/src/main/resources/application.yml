@@ -1,0 +1,49 @@
+# Configuration Service Livres - TP27 Zineb
+# Test de charge et Observabilite
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: service-livres-zineb
+
+tarification:
+  url-base: http://localhost:8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics,circuitbreakers"
+  endpoint:
+    health:
+      show-details: "always"
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Service Gestion Livres
+    author: Zineb
+    version: 2.0
+    description: TP27 - Tests de charge et observabilite
+
+# Configuration Resilience4j pour tolerance aux pannes
+resilience4j:
+  retry:
+    instances:
+      tarification:
+        maxAttempts: 4
+        waitDuration: 350ms
+  circuitbreaker:
+    instances:
+      tarification:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 12
+        failureRateThreshold: 45
+        waitDurationInOpenState: 12s
+        permittedNumberOfCallsInHalfOpenState: 5
